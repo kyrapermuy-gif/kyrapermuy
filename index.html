@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyra Permuy Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700;800&family=Fira+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Measured-notebook direction: cool green-grey ground, deep teal accent, amber marks, two-up project grid under a stat strip. */
+:root{--paper:#f5f6f4;--card:#fff;--ink:#16201c;--dim:#5b6a64;--line:#d6dcd8;--accent:#0d6e63;--mark:#b45309;color-scheme:light;
+--display:"Fira Sans Condensed","Helvetica Neue",Arial,sans-serif;--body:"Fira Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0d1211;--card:#141a18;--ink:#e9efec;--dim:#93a39d;--line:#232c29;--accent:#49c0b0;--mark:#e0a33d;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0d1211;--card:#141a18;--ink:#e9efec;--dim:#93a39d;--line:#232c29;--accent:#49c0b0;--mark:#e0a33d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.62 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.label{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#projects" style="position:absolute;left:-9999px">Skip to projects</a>
+
+<style>
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{padding:60px 20px 0}
+.hero h1{font-size:clamp(42px,8vw,82px);font-weight:800;line-height:1.0}
+.hero .sub{font:500 13px/1.5 var(--mono);color:var(--dim);margin:16px 0 20px;letter-spacing:.04em}
+.hero p.pitch{margin:0;max-width:33em;font-size:18px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.links a{display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:2px;background:var(--card);
+font:500 14px var(--body);text-decoration:none;color:var(--ink)}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.links a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:44px;border-top:1px solid var(--line)}
+.stats div{background:var(--paper);padding:18px 0 22px}
+.stats b{display:block;font:800 30px/1 var(--display);color:var(--ink)}
+.stats span{display:block;margin-top:7px;font:400 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.hero .wrap{padding-top:40px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>Kyra Permuy</h1>
+    <p class="sub">Mechanical Engineering &middot; UMass Amherst &middot; B.S. 2027</p>
+    <p class="pitch">I automate work that used to be done by hand. Last summer I programmed a SCARA robot to dispense epoxy on rigid-flex PCBs, then designed the fixtures, camera mount, and alarm system around it. I model in SOLIDWORKS, program PLCs in ladder logic, and prototype on FDM printers and manual machines.</p>
+    <nav class="links">
+      <a class="primary" href="resume.pdf">R&eacute;sum&eacute; (PDF)</a>
+      <a href="mailto:kspermuy@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/kyra-permuy">LinkedIn</a>
+    </nav>
+    <div class="stats">
+      <div><b>3.8</b><span>GPA</span></div>
+      <div><b>3</b><span>ASME competition vehicles</span></div>
+      <div><b>Green Belt</b><span>Six Sigma, IISE</span></div>
+      <div><b>Since 2021</b><span>Licensed EMT</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 90%,transparent);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.bar .wrap::-webkit-scrollbar{display:none}
+.bar a{padding:14px 0;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+color:var(--dim);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.bar a:hover{color:var(--ink)}
+.bar a.on{color:var(--ink);border-bottom-color:var(--mark)}
+</style>
+<nav class="bar" aria-label="Sections">
+  <div class="wrap">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<style>
+section{padding:60px 0 10px}
+.head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px}
+.head h2{font-size:28px;font-weight:700}
+.head .count{margin-left:auto;font:400 12px var(--mono);color:var(--dim)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;
+border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:2px;cursor:pointer}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid article{background:var(--card);border:1px solid var(--line);border-radius:2px;display:flex;flex-direction:column}
+.grid article[hidden]{display:none}
+.frame{position:relative;aspect-ratio:3/2;border-bottom:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame .slot{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;padding:16px;
+background:repeating-linear-gradient(135deg,transparent 0 9px,var(--line) 9px 10px)}
+.frame:has(img) .slot{display:none}
+.frame.duo{display:grid;grid-template-columns:1.6fr 1fr;gap:1px;background:var(--line)}
+.frame.duo img{position:static;width:100%;height:100%}
+.shotcap{margin:0;padding:9px 20px 0;font:400 11px/1.5 var(--mono);color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:12px}
+.frame .slot span{font:400 11px/1.5 var(--mono);color:var(--dim);word-break:break-all}
+.frame .slot strong{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mark)}
+.body{padding:20px;display:flex;flex-direction:column;flex:1}
+.body .num{font:500 12px var(--mono);color:var(--mark);letter-spacing:.1em;margin:0}
+.body h3{font-size:22px;font-weight:700;margin:6px 0 4px}
+.body .where{font:500 12.5px var(--mono);color:var(--dim);margin:0 0 12px}
+.body p.d{margin:0 0 16px;font-size:15.5px}
+.spec{margin:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.spec dt{font:500 10.5px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.spec dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
+.tags li{list-style:none;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;
+padding:4px 8px;border:1px solid var(--line);border-radius:2px;color:var(--dim)}
+@media (max-width:760px){.grid{grid-template-columns:1fr}section{padding-top:42px}}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <div class="head"><span class="label">01</span><h2>Projects</h2><span class="count" id="shown"></span></div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button aria-pressed="true" data-tag="all">All</button>
+      <button aria-pressed="false" data-tag="automation">Automation</button>
+      <button aria-pressed="false" data-tag="controls">Controls &amp; PLC</button>
+      <button aria-pressed="false" data-tag="robotics">Robotics</button>
+      <button aria-pressed="false" data-tag="cad">CAD &amp; fixtures</button>
+    </div>
+    <div class="grid">
+
+      <article data-tags="automation controls robotics">
+        <figure class="frame" style="margin:0">
+          <img src="images/scara-dispensing.jpg" alt="SCARA robot dispensing epoxy" loading="lazy" onerror="this.remove()">
+          <figcaption class="slot"><strong>Drop image here</strong><span>images/scara-dispensing.jpg</span></figcaption>
+        </figure>
+        <div class="body">
+          <p class="num">01</p>
+          <h3>Epoxy Dispensing on a SCARA Robot</h3>
+          <p class="where">TTM Technologies &middot; Summer 2026</p>
+          <p class="d">I programmed a SCARA robot through Ignition SCADA to lay linear epoxy beads onto rigid-flex PCBs. Dispensing quality moves with the epoxy, so I ran experiments on how age and viscosity change the bead, and used the results to hold a consistent, precise line across customer specifications that each want something different.</p>
+          <dl class="spec">
+            <dt>Stack</dt><dd>SCARA robot, Ignition SCADA</dd>
+            <dt>Problem</dt><dd>Bead consistency as epoxy ages and viscosity drifts</dd>
+            <dt>Method</dt><dd>Designed experiments on age and viscosity, applied to dispense parameters</dd>
+          </dl>
+          <ul class="tags"><li>Automation</li><li>SCADA</li><li>Process control</li></ul>
+        </div>
+      </article>
+
+      <article data-tags="automation controls">
+        <figure class="frame" style="margin:0">
+          <img src="images/sidewalk-panel-system.jpg" alt="P&amp;ID and ladder logic for the coating system" loading="lazy" onerror="this.remove()">
+          <figcaption class="slot"><strong>Drop image here</strong><span>images/sidewalk-panel-system.jpg</span></figcaption>
+        </figure>
+        <div class="body">
+          <p class="num">02</p>
+          <h3>Automated Panel Mixing and Coating System</h3>
+          <p class="where">Industrial Automation &middot; Fall 2026 &ndash; present</p>
+          <p class="d">A full automation design for producing porous epoxy sidewalk panels. I wrote the URS and FRS, drew the process flow diagrams and P&amp;IDs, selected the sensors and instrumentation at each transition, and programmed the control sequence as ladder logic in Rockwell Studio 5000.</p>
+          <dl class="spec">
+            <dt>Documents</dt><dd>URS, FRS, PFDs, P&amp;IDs</dd>
+            <dt>Controls</dt><dd>Ladder logic in Rockwell Studio 5000</dd>
+            <dt>Scope</dt><dd>Sensor and instrumentation selection, full sequence design</dd>
+          </dl>
+          <ul class="tags"><li>PLC</li><li>System design</li><li>Documentation</li></ul>
+        </div>
+      </article>
+
+      <article data-tags="automation robotics">
+        <figure class="frame duo" style="margin:0">
+          <img src="images/ur5e-cell.jpg" alt="UR5e arm over the fixture plate holding four PCB mount assemblies" loading="lazy" onerror="this.remove()">
+          <img src="images/ur5e-gripper.jpg" alt="Robotiq gripper lowering a standoff mount onto the printed fixture" loading="lazy" onerror="this.remove()">
+          <figcaption class="slot"><strong>Drop image here</strong><span>images/ur5e-cell.jpg</span></figcaption>
+        </figure>
+        <p class="shotcap">Left: the cell, with four assemblies staged on the printed fixture. Right: the gripper seating a mount.</p>
+        <div class="body">
+          <p class="num">03</p>
+          <h3>Automated PCB Mount Assembly</h3>
+          <p class="where">Manufacturing Processes &middot; Fall 2025</p>
+          <p class="d">I programmed a Universal Robots UR5e to orient, locate, and assemble a clearance mount and a standoff mount into a PCB mount assembly, using the clearance mount&rsquo;s integral fasteners instead of added hardware. I taught myself the robot and worked out the assembly sequence with my team inside the given design constraints.</p>
+          <dl class="spec">
+            <dt>Robot</dt><dd>Universal Robots UR5e</dd>
+            <dt>Task</dt><dd>Orient, locate, and mate two parts on integral fasteners</dd>
+            <dt>My part</dt><dd>Self-trained on the UR5e, designed the assembly process</dd>
+          </dl>
+          <ul class="tags"><li>Robot programming</li><li>Process design</li></ul>
+        </div>
+      </article>
+
+      <article data-tags="controls cad">
+        <figure class="frame" style="margin:0">
+          <img src="images/alarm-enclosure.jpg" alt="Printed alarm enclosure" loading="lazy" onerror="this.remove()">
+          <figcaption class="slot"><strong>Drop image here</strong><span>images/alarm-enclosure.jpg</span></figcaption>
+        </figure>
+        <div class="body">
+          <p class="num">04</p>
+          <h3>Production Line Alarm System</h3>
+          <p class="where">TTM Technologies &middot; Summer 2026</p>
+          <p class="d">An alarm that tells the floor when a line needs attention. I sourced the light, buzzer, and reset button, designed a custom enclosure for them in SOLIDWORKS and printed it, then wired the signal path from the controller through a relay to the PLC and out to the alarm box.</p>
+          <dl class="spec">
+            <dt>Signal path</dt><dd>Controller &rarr; relay &rarr; PLC &rarr; alarm box</dd>
+            <dt>Hardware</dt><dd>Sourced light, buzzer, reset button</dd>
+            <dt>Enclosure</dt><dd>Designed in SOLIDWORKS, FDM printed</dd>
+          </dl>
+          <ul class="tags"><li>Controls wiring</li><li>Enclosure design</li><li>Sourcing</li></ul>
+        </div>
+      </article>
+
+      <article data-tags="cad automation">
+        <figure class="frame" style="margin:0">
+          <img src="images/camera-mount.jpg" alt="Overhead camera mount on aluminum extrusion" loading="lazy" onerror="this.remove()">
+          <figcaption class="slot"><strong>Drop image here</strong><span>images/camera-mount.jpg</span></figcaption>
+        </figure>
+        <div class="body">
+          <p class="num">05</p>
+          <h3>Fixtures for the Dispensing Cell</h3>
+          <p class="where">TTM Technologies &middot; Summer 2026</p>
+          <p class="d">Two pieces of tooling for the same cell. Custom stackable PCB clips, modeled in SOLIDWORKS and proven on FDM before moving to high-temperature resin for production. And an overhead camera mount: modeled from custom and catalog parts, sourced, then built and installed over the robot workspace on aluminum extrusion and gussets.</p>
+          <dl class="spec">
+            <dt>Clips</dt><dd>FDM prototype &rarr; high-temperature resin for production</dd>
+            <dt>Mount</dt><dd>Custom and catalog components, aluminum extrusion and gussets</dd>
+            <dt>Scope</dt><dd>Modeled, sourced, assembled, installed</dd>
+          </dl>
+          <ul class="tags"><li>Fixture design</li><li>CAD</li><li>Install</li></ul>
+        </div>
+      </article>
+
+      <article data-tags="cad">
+        <figure class="frame" style="margin:0">
+          <img src="images/collection-arm.jpg" alt="Collection arm and disposal mechanism" loading="lazy" onerror="this.remove()">
+          <figcaption class="slot"><strong>Drop image here</strong><span>images/collection-arm.jpg</span></figcaption>
+        </figure>
+        <div class="body">
+          <p class="num">06</p>
+          <h3>Collection Arm and Disposal System</h3>
+          <p class="where">ASME Student Design Competition &middot; 2025&ndash;2026</p>
+          <p class="d">For a miniature waste collection vehicle, I designed the collection arm and disposal components in SOLIDWORKS, including the extension mechanism that reaches out past the chassis. Parts were FDM printed and tested in assembly, then revised against what the fit and motion actually showed.</p>
+          <dl class="spec">
+            <dt>Scope</dt><dd>Collection arm, disposal components, extension mechanism</dd>
+            <dt>Tools</dt><dd>SOLIDWORKS, Cura, FDM printing</dd>
+            <dt>Loop</dt><dd>Model, print, test in assembly, revise</dd>
+          </dl>
+          <ul class="tags"><li>Mechanism design</li><li>CAD</li><li>Prototyping</li></ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.roles{display:grid;border-top:1px solid var(--line)}
+.roles .row{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.roles .when{font:500 12px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.roles h3{font-size:19px;font-weight:700}
+.roles .org{font:500 12.5px var(--mono);color:var(--dim);margin:3px 0 9px}
+.roles ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15.5px}
+@media (max-width:760px){.roles .row{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="experience">
+  <div class="wrap">
+    <div class="head"><span class="label">02</span><h2>Experience</h2></div>
+    <div class="roles">
+      <div class="row">
+        <p class="when">May &ndash; Aug 2026</p>
+        <div><h3>Automation Engineering Intern</h3><p class="org">TTM Technologies &middot; Stafford, CT</p>
+        <ul>
+          <li>Programmed a SCARA robot through Ignition SCADA to dispense epoxy on rigid-flex PCBs, and ran experiments on epoxy age and viscosity to hold the line consistent across customer specifications.</li>
+          <li>Designed custom stackable PCB clips in SOLIDWORKS, prototyped on FDM, and moved them to high-temperature resin for production.</li>
+          <li>Modeled, sourced, assembled, and installed an overhead camera mount above the robot workspace on aluminum extrusion.</li>
+          <li>Built a production line alarm system, including the printed enclosure and the wiring from controller through relay and PLC.</li>
+        </ul></div>
+      </div>
+      <div class="row">
+        <p class="when">Sept 2023 &ndash; present</p>
+        <div><h3>Mechatronics Design Team Member</h3><p class="org">ASME &middot; UMass Amherst</p>
+        <ul>
+          <li>Design and fabricate components for three competition vehicles: a robot mini-golf entry and a miniature waste collection vehicle for the Student Design Competition, and an aerial racing cargo vehicle for IAM3D.</li>
+        </ul></div>
+      </div>
+      <div class="row">
+        <p class="when">Oct 2021 &ndash; present</p>
+        <div><h3>Emergency Medical Technician</h3><p class="org">Dumont Volunteer Ambulance Corps &middot; Dumont, NJ</p>
+        <ul>
+          <li>Respond to emergency calls and provide on-scene and in-transit care.</li>
+          <li>Triage and assess patients in the field across diabetic, cardiovascular, respiratory, musculoskeletal, neurological, toxic, environmental, and psychiatric emergencies.</li>
+          <li>Five years of making calls on incomplete information, under time pressure, with a team.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kit{background:var(--card);padding:20px}
+.kit h3{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mark);margin-bottom:12px}
+.kit ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px}
+.kit li::before{content:"";display:inline-block;width:5px;height:5px;background:var(--dim);margin-right:9px;vertical-align:middle}
+</style>
+<section id="skills">
+  <div class="wrap">
+    <div class="head"><span class="label">03</span><h2>Skills</h2></div>
+    <div class="kits">
+      <div class="kit"><h3>Controls and automation</h3><ul>
+        <li>Ladder logic, Rockwell Studio 5000</li><li>Ignition SCADA</li><li>SCARA and UR5e programming</li><li>Sensor and instrumentation selection</li><li>Controller, relay, and PLC wiring</li></ul></div>
+      <div class="kit"><h3>Design</h3><ul>
+        <li>SOLIDWORKS</li><li>Fixture and enclosure design</li><li>Mechanism and assembly design</li><li>Design for 3D printing</li><li>Component sourcing</li></ul></div>
+      <div class="kit"><h3>Documentation</h3><ul>
+        <li>URS and FRS</li><li>Process flow diagrams</li><li>P&amp;IDs</li><li>Six Sigma Green Belt methods</li></ul></div>
+      <div class="kit"><h3>Shop</h3><ul>
+        <li>FDM printing, Cura</li><li>High-temperature resin printing</li><li>Laser cutter</li><li>Bed mill, bandsaw, drill press, miter saw</li><li>Aluminum extrusion builds</li></ul></div>
+      <div class="kit"><h3>Analysis and certs</h3><ul>
+        <li>MATLAB</li><li>Designed experiments</li><li>Six Sigma Green Belt, IISE</li><li>Emergency Medical Technician, NJ</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}
+.edu .block{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px}
+.edu h3{font-size:20px;font-weight:700}
+.edu .org{font:500 12.5px var(--mono);color:var(--dim);margin:4px 0 14px}
+.edu ul{margin:0;padding-left:18px;display:grid;gap:7px;font-size:15.5px}
+.edu p.course{margin:0;font-size:15px;color:var(--ink)}
+@media (max-width:760px){.edu{grid-template-columns:1fr}}
+</style>
+<section id="education">
+  <div class="wrap">
+    <div class="head"><span class="label">04</span><h2>Education</h2></div>
+    <div class="edu">
+      <div class="block">
+        <h3>B.S. Mechanical Engineering</h3>
+        <p class="org">University of Massachusetts Amherst &middot; 2027 &middot; GPA 3.8</p>
+        <ul>
+          <li>Study abroad: University of Nicosia, Science and Engineering Program, spring 2025</li>
+          <li>Six Sigma Green Belt, IISE, March 2026</li>
+        </ul>
+        <p class="org" style="margin:16px 0 8px">Relevant coursework</p>
+        <p class="course">Industrial Automation &middot; Design of Mechanical Assemblies &middot; System Dynamics &middot; Manufacturing Processes &middot; Intro to Electrical Engineering</p>
+      </div>
+      <div class="block">
+        <h3>Outside the lab</h3>
+        <p class="org">What I do with my hands otherwise</p>
+        <ul>
+          <li>Ceramics and travel photography</li>
+          <li>Bowling and pickleball</li>
+          <li>Catan and Guitar Hero</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{padding-bottom:70px}
+.cta{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:2px;padding:30px}
+.cta h2{font-size:25px;font-weight:700;margin-bottom:10px}
+.cta p{margin:0 0 18px;max-width:46em}
+.cta .addr{font:500 15px var(--mono);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:22px 0;font:400 12px var(--mono);color:var(--dim)}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Get in touch</h2>
+      <p>I am looking for automation and manufacturing engineering work: a summer 2027 internship or a full-time role once I graduate. If you have a process that should run without someone babysitting it, I would like to hear about it.</p>
+      <p class="addr">kspermuy@gmail.com</p>
+      <nav class="links">
+        <a class="primary" href="mailto:kspermuy@gmail.com">Email me</a>
+        <a href="https://www.linkedin.com/in/kyra-permuy">LinkedIn</a>
+        <a href="resume.pdf">R&eacute;sum&eacute;</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap"><footer>Kyra Permuy &middot; Mechanical Engineering &middot; UMass Amherst</footer></div>
+</section>
+
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.grid article'));
+  var btns=[].slice.call(document.querySelectorAll('.filters button'));
+  var out=document.getElementById('shown');
+  function apply(tag){
+    var n=0;
+    cards.forEach(function(c){
+      var ok=tag==='all'||c.dataset.tags.split(' ').indexOf(tag)>-1;
+      c.hidden=!ok; if(ok)n++;
+    });
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tag===tag));});
+    out.textContent=n+' of '+cards.length+' shown';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.tag);});});
+  apply('all');
+
+  var links=[].slice.call(document.querySelectorAll('.bar a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      links.forEach(function(a,i){a.classList.toggle('on',secs[i]===e.target);});
+    });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  secs.forEach(function(s){if(s)obs.observe(s);});
+})();
+</script>
+</body>
+</html>
